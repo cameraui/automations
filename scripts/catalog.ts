@@ -90,11 +90,14 @@ function validateEdgeRefs(nodes: { id: string }[], edges: { source: string; targ
 
 const importBlueprintSchema = zod
   .object({
-    version: zod.literal(1),
+    version: zod.union([zod.literal(1), zod.literal(2)]),
     name: zod.string().trim().min(1, 'Name is required').max(200, 'Name cannot be more than 200 characters'),
     description: zod.string().trim().optional(),
     nodes: zod.array(automationNodeSchema).min(1, 'Blueprint must contain at least one node'),
     edges: zod.array(automationEdgeSchema),
+    suppressDuplicates: zod.boolean().optional(),
+    singleExecution: zod.boolean().optional(),
+    restartOnTrigger: zod.boolean().optional(),
   })
   .refine((data) => validateEdgeRefs(data.nodes, data.edges), {
     message: 'Edges reference non-existent nodes',
@@ -112,7 +115,7 @@ const CURATED: Record<string, { category: Category; featured: boolean; tags: str
 const DEFAULT_CURATED = { category: 'other' as Category, featured: false, tags: [] as string[], author: 'camera.ui' };
 
 interface Blueprint {
-  version: 1;
+  version: 1 | 2;
   name: string;
   description?: string;
   inputs?: BlueprintInput[];
