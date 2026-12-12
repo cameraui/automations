@@ -1,0 +1,132 @@
+{
+  "version": 2,
+  "name": "Person at night",
+  "description": "Sends a snapshot when a person is detected between sunset and sunrise, at most once every 15 minutes. Sun times need the location under Settings, System.",
+  "inputs": [
+    {
+      "key": "camera",
+      "type": "camera",
+      "label": "Camera to watch"
+    },
+    {
+      "key": "notify",
+      "type": "notification-targets",
+      "label": "Who to notify",
+      "multiple": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "trigger-1",
+      "type": "trigger-detection",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "type": "trigger-detection",
+        "cameraIds": [
+          "{{input:camera}}"
+        ],
+        "eventPhase": [
+          "start"
+        ],
+        "detectionLabels": [
+          "person"
+        ],
+        "confidenceThreshold": 0.6,
+        "audioLabels": [],
+        "faceFilter": [],
+        "licensePlateFilter": [],
+        "classifierFilter": []
+      }
+    },
+    {
+      "id": "condition-1",
+      "type": "condition-time",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "data": {
+        "type": "condition-time",
+        "startTime": "20:00",
+        "endTime": "06:00",
+        "startSun": "sunset",
+        "startOffset": 0,
+        "endSun": "sunrise",
+        "endOffset": 0,
+        "days": []
+      }
+    },
+    {
+      "id": "condition-2",
+      "type": "condition-cooldown",
+      "position": {
+        "x": 0,
+        "y": 320
+      },
+      "data": {
+        "type": "condition-cooldown",
+        "periodMs": 900000,
+        "key": ""
+      }
+    },
+    {
+      "id": "action-1",
+      "type": "action-snapshot",
+      "position": {
+        "x": 0,
+        "y": 480
+      },
+      "data": {
+        "type": "action-snapshot",
+        "cameraId": "{{event.cameraId}}",
+        "forceNew": true
+      }
+    },
+    {
+      "id": "action-2",
+      "type": "action-notification",
+      "position": {
+        "x": 0,
+        "y": 640
+      },
+      "data": {
+        "type": "action-notification",
+        "title": "Person at {{event.cameraName}}",
+        "body": "A person was detected after dark.",
+        "severity": "warn",
+        "deepLink": "",
+        "targets": [
+          "{{input:notify}}"
+        ],
+        "image": "{{snapshot.base64}}"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "trigger-1",
+      "target": "condition-1"
+    },
+    {
+      "id": "edge-2",
+      "source": "condition-1",
+      "target": "condition-2",
+      "sourceHandle": "true"
+    },
+    {
+      "id": "edge-3",
+      "source": "condition-2",
+      "target": "action-1",
+      "sourceHandle": "true"
+    },
+    {
+      "id": "edge-4",
+      "source": "action-1",
+      "target": "action-2"
+    }
+  ]
+}

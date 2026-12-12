@@ -1,0 +1,256 @@
+{
+  "daily-visitor-count": {
+    "title": "Visitors per day",
+    "description": "Counts the people at a camera, one visit per 5 minutes, and sends the count every evening at 9 pm.",
+    "category": "presence",
+    "author": "camera.ui",
+    "featured": false,
+    "tags": [
+      "detection",
+      "person",
+      "counter"
+    ],
+    "requiredPlugins": [],
+    "requiredInputs": [
+      {
+        "type": "camera",
+        "count": 1
+      },
+      {
+        "type": "notification-targets"
+      }
+    ],
+    "minVersion": "2.6.5",
+    "blueprint": "blueprints/daily-visitor-count.blueprint.json"
+  },
+  "door-left-open": {
+    "title": "Door left open",
+    "description": "Sends a notification when a door or window stays open for 10 minutes. Change the time in the trigger.",
+    "category": "notification",
+    "author": "camera.ui",
+    "featured": true,
+    "tags": [
+      "contact",
+      "sensor",
+      "notification"
+    ],
+    "requiredPlugins": [],
+    "requiredInputs": [
+      {
+        "type": "sensor",
+        "count": 1
+      },
+      {
+        "type": "notification-targets"
+      }
+    ],
+    "minVersion": "2.6.5",
+    "blueprint": "blueprints/door-left-open.blueprint.json"
+  },
+  "doorbell-ring-notify": {
+    "title": "Doorbell ring notification",
+    "description": "Sends a critical notification when the selected doorbell sensor rings. Works with real doorbells and virtual doorbell sensors.",
+    "category": "notification",
+    "author": "camera.ui",
+    "featured": false,
+    "tags": [
+      "doorbell",
+      "sensor",
+      "notification"
+    ],
+    "requiredPlugins": [],
+    "requiredInputs": [
+      {
+        "type": "sensor",
+        "count": 1
+      },
+      {
+        "type": "notification-targets"
+      }
+    ],
+    "blueprint": "blueprints/doorbell-ring-notify.blueprint.json"
+  },
+  "doorbell-unanswered": {
+    "title": "Doorbell not answered",
+    "description": "When the doorbell rings and the door stays closed for 2 minutes, sends a notification that nobody answered.",
+    "category": "notification",
+    "author": "camera.ui",
+    "featured": false,
+    "tags": [
+      "doorbell",
+      "contact",
+      "notification"
+    ],
+    "requiredPlugins": [],
+    "requiredInputs": [
+      {
+        "type": "sensor",
+        "count": 2
+      },
+      {
+        "type": "notification-targets"
+      }
+    ],
+    "minVersion": "2.6.5",
+    "blueprint": "blueprints/doorbell-unanswered.blueprint.json"
+  },
+  "front-door-person-alert": {
+    "title": "Front door person alert",
+    "description": "Sends a notification whenever a person is detected on the selected camera.",
+    "category": "detection",
+    "author": "camera.ui",
+    "featured": true,
+    "tags": [
+      "detection",
+      "doorbell",
+      "person"
+    ],
+    "requiredPlugins": [
+      "ObjectDetection"
+    ],
+    "requiredInputs": [
+      {
+        "type": "camera",
+        "count": 1
+      },
+      {
+        "type": "notification-targets"
+      }
+    ],
+    "blueprint": "blueprints/front-door-person-alert.blueprint.json"
+  },
+  "light-at-sunset": {
+    "title": "Light at sunset",
+    "description": "Turns a light, switch or outlet on at sunset and off at sunrise. Sun times need the location under Settings, System.",
+    "category": "schedule",
+    "author": "camera.ui",
+    "featured": false,
+    "tags": [
+      "light",
+      "sun",
+      "sensor"
+    ],
+    "requiredPlugins": [],
+    "requiredInputs": [
+      {
+        "type": "sensor",
+        "count": 1
+      }
+    ],
+    "minVersion": "2.6.5",
+    "blueprint": "blueprints/light-at-sunset.blueprint.json"
+  },
+  "motion-night-snapshot-notify": {
+    "title": "Motion at night, snapshot and notify",
+    "description": "During night hours, captures a fresh snapshot on motion and sends it as a notification.",
+    "category": "notification",
+    "author": "camera.ui",
+    "featured": false,
+    "tags": [
+      "motion",
+      "night",
+      "snapshot"
+    ],
+    "requiredPlugins": [],
+    "requiredInputs": [
+      {
+        "type": "camera",
+        "count": 1
+      },
+      {
+        "type": "notification-targets"
+      }
+    ],
+    "blueprint": "blueprints/motion-night-snapshot-notify.blueprint.json"
+  },
+  "mqtt-doorbell": {
+    "title": "MQTT doorbell",
+    "description": "Rings a doorbell sensor when a matching MQTT message arrives, e.g. from a Shelly, Tasmota or Zigbee2MQTT device. The trigger matches a value inside the JSON payload, so on/off devices ring exactly once per press. Works great with a virtual doorbell sensor. Requires MQTT to be enabled in the settings.",
+    "category": "mqtt",
+    "author": "camera.ui",
+    "featured": true,
+    "tags": [
+      "doorbell",
+      "mqtt",
+      "virtual-sensor"
+    ],
+    "requiredPlugins": [],
+    "requiredInputs": [
+      {
+        "type": "sensor",
+        "count": 1
+      }
+    ],
+    "blueprint": "blueprints/mqtt-doorbell.blueprint.json"
+  },
+  "night-person-alert": {
+    "title": "Person at night",
+    "description": "Sends a snapshot when a person is detected between sunset and sunrise, at most once every 15 minutes. Sun times need the location under Settings, System.",
+    "category": "detection",
+    "author": "camera.ui",
+    "featured": true,
+    "tags": [
+      "detection",
+      "person",
+      "night",
+      "snapshot"
+    ],
+    "requiredPlugins": [],
+    "requiredInputs": [
+      {
+        "type": "camera",
+        "count": 1
+      },
+      {
+        "type": "notification-targets"
+      }
+    ],
+    "minVersion": "2.6.5",
+    "blueprint": "blueprints/night-person-alert.blueprint.json"
+  },
+  "person-detected-notifier-plugin": {
+    "title": "Person detected, snapshot to notifier",
+    "description": "When a person is detected, captures a fresh snapshot and sends it to the selected notification targets, e.g. push devices, email (SMTP plugin) or a messenger provided by a notifier plugin.",
+    "category": "notification",
+    "author": "camera.ui",
+    "featured": false,
+    "tags": [
+      "detection",
+      "person",
+      "plugin"
+    ],
+    "requiredPlugins": [
+      "ObjectDetection"
+    ],
+    "requiredInputs": [
+      {
+        "type": "camera",
+        "count": 1
+      },
+      {
+        "type": "notification-targets"
+      }
+    ],
+    "blueprint": "blueprints/person-detected-notifier-plugin.blueprint.json"
+  },
+  "webhook-doorbell": {
+    "title": "Webhook doorbell",
+    "description": "Rings a doorbell sensor whenever the webhook is called, e.g. by a smart button or a third-party system. Works great with a virtual doorbell sensor.",
+    "category": "webhook",
+    "author": "camera.ui",
+    "featured": true,
+    "tags": [
+      "doorbell",
+      "webhook",
+      "virtual-sensor"
+    ],
+    "requiredPlugins": [],
+    "requiredInputs": [
+      {
+        "type": "sensor",
+        "count": 1
+      }
+    ],
+    "blueprint": "blueprints/webhook-doorbell.blueprint.json"
+  }
+}

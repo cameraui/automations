@@ -1,0 +1,66 @@
+{
+  "version": 2,
+  "name": "Door left open",
+  "description": "Sends a notification when a door or window stays open for 10 minutes. Change the time in the trigger.",
+  "inputs": [
+    {
+      "key": "contact",
+      "type": "sensor",
+      "sensorTypes": [
+        "contact"
+      ],
+      "label": "Door or window sensor"
+    },
+    {
+      "key": "notify",
+      "type": "notification-targets",
+      "label": "Who to notify",
+      "multiple": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "trigger-1",
+      "type": "trigger-sensor",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "type": "trigger-sensor",
+        "sensorId": "{{input:contact}}",
+        "sensorType": "",
+        "properties": [
+          "detected"
+        ],
+        "value": "true",
+        "forMs": 600000
+      }
+    },
+    {
+      "id": "action-1",
+      "type": "action-notification",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "data": {
+        "type": "action-notification",
+        "title": "Door left open",
+        "body": "It has been open for 10 minutes.",
+        "severity": "warn",
+        "deepLink": "",
+        "targets": [
+          "{{input:notify}}"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "trigger-1",
+      "target": "action-1"
+    }
+  ]
+}

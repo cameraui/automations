@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "name": "Light at sunset",
+  "description": "Turns a light, switch or outlet on at sunset and off at sunrise. Sun times need the location under Settings, System.",
+  "inputs": [
+    {
+      "key": "light",
+      "type": "sensor",
+      "sensorTypes": [
+        "light",
+        "switch",
+        "outlet"
+      ],
+      "label": "Light, switch or outlet"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "trigger-1",
+      "type": "trigger-sun",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "type": "trigger-sun",
+        "event": "sunset",
+        "offsetMinutes": 0
+      }
+    },
+    {
+      "id": "action-1",
+      "type": "action-sensor",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "data": {
+        "type": "action-sensor",
+        "sensorId": "{{input:light}}",
+        "sensorType": "",
+        "properties": [
+          {
+            "property": "on",
+            "value": "true"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trigger-2",
+      "type": "trigger-sun",
+      "position": {
+        "x": 320,
+        "y": 0
+      },
+      "data": {
+        "type": "trigger-sun",
+        "event": "sunrise",
+        "offsetMinutes": 0
+      }
+    },
+    {
+      "id": "action-2",
+      "type": "action-sensor",
+      "position": {
+        "x": 320,
+        "y": 160
+      },
+      "data": {
+        "type": "action-sensor",
+        "sensorId": "{{input:light}}",
+        "sensorType": "",
+        "properties": [
+          {
+            "property": "on",
+            "value": "false"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "trigger-1",
+      "target": "action-1"
+    },
+    {
+      "id": "edge-2",
+      "source": "trigger-2",
+      "target": "action-2"
+    }
+  ]
+}
