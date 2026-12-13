@@ -6,4 +6,4 @@ camera.ui reads this repository for the community store on the Automations page.
 
 ---
 
-_Part of camera.ui, the local-first camera and NVR platform._
+_Part of [camera.ui](https://cameraui.com), the local-first camera and NVR platform._
